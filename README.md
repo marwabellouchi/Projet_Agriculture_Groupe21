@@ -1,40 +1,62 @@
-# Analyse de la production agricole — Dataset ICRISAT (Groupe 21)
+![Analyse de la Production Agricole — ICRISAT (Groupe 21)](assets/banner_agri_icrisat.png)
 
-Ce projet a pour objectif d'explorer et d'analyser les données agricoles du dataset **ICRISAT** afin d'identifier les cultures les plus productives, les régions (États) dominantes et l'évolution temporelle des surfaces cultivées, des rendements et de la production.
+# Analyse de la Production Agricole — Dataset ICRISAT (Groupe 21)
 
-## Objectifs de l'analyse
-- **Classement des cultures :** Identifier les cultures les plus importantes en volume de production cumulée (ex. : riz, blé, canne à sucre, oléagineux, maïs).
-- **Analyse géographique :** Repérer les principaux États producteurs pour les cultures clés.
-- **Évolution temporelle :** Suivre dans le temps les surfaces (`AREA`), les rendements (`YIELD`) et la production (`PRODUCTION`) afin de distinguer l'extension des surfaces des gains de productivité.
+Projet de **Data Analytics** réalisé sous **Python** portant sur l'exploration, le nettoyage, l'analyse statistique et la visualisation des données agricoles au niveau district issues du jeu de données **ICRISAT** (*surfaces cultivées, rendements, régions dominantes et dynamique temporelle*).
 
-## Structure du projet
-```text
-├── data/                        # Dataset ICRISAT (fichier CSV/Excel)
-├── notebooks/                   # Notebooks Jupyter d'exploration et d'analyse
-├── src/                         # Scripts Python réutilisables (nettoyage, agrégations, visualisations)
-├── outputs/                     # Graphiques et tableaux exportés
-└── README.md                    # Documentation du projet
-```
+---
 
-## Méthodologie et points d'attention
-- **Gestion des valeurs manquantes :** Éviter un `dropna()` global sur l'ensemble des colonnes afin de ne pas supprimer inutilement des observations valides pour une culture ou une année donnée ; traiter les valeurs manquantes selon la métrique et la culture étudiées.
-- **Colonnes agrégées vs cultures individuelles :** Vérifier la distinction entre les cultures individuelles et les catégories regroupées (ex. `OILSEEDS`, `FRUITS AND VEGETABLES`) pour éviter les doubles comptages.
-- **Rendement moyen :** Privilégier un rendement moyen pondéré par la surface cultivée lors des agrégations régionales ou annuelles.
+## Vue d'Ensemble du Projet
 
-## Installation et exécution
-1. Cloner le dépôt et accéder au dossier du projet :
-   ```bash
-   git clone <url-du-repo>
-   cd Projet_Agriculture_Groupe21
-   ```
-2. Installer les dépendances nécessaires :
-   ```bash
-   pip install pandas numpy matplotlib seaborn jupyter
-   ```
-3. Lancer le notebook d'analyse :
-   ```bash
-   jupyter notebook
-   ```
+| Axe d'Analyse | Périmètre & Apport |
+| :--- | :--- |
+| **Source de données** | `ICRISAT-District Level Data.csv` (données agricoles par district et par année) |
+| **Dimensions étudiées** | Surfaces cultivées, rendements / productions, cultures majeures et disparités régionales |
+| **Outils & Livrables** | Notebook `Agriculture_Projet.ipynb`, rapport `Agriculture_Projet.pdf`, `Compte-rendu.pdf` et `README.md` |
 
-## Auteurs
-- **Groupe 21** — *BELLOUCHI Marwa - BOUHOU Imane*
+---
+
+## Pipeline de Traitement des Données
+
+Le traitement suit un flux structuré en quatre étapes depuis le fichier source jusqu'aux visualisations et livrables finaux :
+
+![Pipeline de Traitement des Données](assets/pipeline_agri_flow.png)
+
+1. **Chargement & Inspection (`Pandas` / `NumPy`)** : import de `ICRISAT-District Level Data.csv`, contrôle des colonnes, des régions/districts, des années et des types de variables.
+2. **Nettoyage & Préparation** : traitement des valeurs manquantes ou aberrantes, uniformisation des formats numériques et vérification de la cohérence des libellés.
+3. **Agrégation & Calculs d'Indicateurs** : regroupements par État, district et culture, calcul des ratios (rendements / surfaces) et suivi des évolutions.
+4. **Restitution & Livrables** : génération des graphiques, de la carte indicative, du notebook `Agriculture_Projet.ipynb`, du rapport `Agriculture_Projet.pdf` et du compte rendu `Compte-rendu.pdf`.
+
+---
+
+## Principaux Résultats directement sur GitHub
+
+### 1. Disparités Régionales : Surfaces Cultivées & Pôles Agricoles
+Les données mettront en évidence des écarts marqués entre les grands bassins agricoles (notamment dans le nord, le centre et l'ouest de l'Inde) et les autres régions selon les cultures et l'étendue des surfaces exploitées :
+
+![Principaux États Agricoles selon les Surfaces Cultivées](assets/regions_surfaces_agricoles.png)
+
+### 2. Répartition Spatiale Indicative sur le Territoire Indien
+La carte ci-dessous offre une lecture géographique indicative des principaux bassins agricoles couverts par le jeu de données ICRISAT :
+
+![Répartition Spatiale Indicative des Bassins Agricoles en Inde](assets/carte_production_inde.png)
+
+### 3. Comparaison des Cultures & Rendements
+L'analyse croisée des filières permet de comparer l'intensité et le rendement des principales cultures (céréales, cultures de rente, oléagineux et millets) :
+
+![Comparaison des Cultures Majeures — Rendements & Intensité](assets/rendements_cultures_icrisat.png)
+
+---
+
+## Structure du Dépôt
+
+* `Agriculture_Projet.ipynb` : notebook Jupyter complet de nettoyage, d'analyse et de visualisation.
+* `ICRISAT-District Level Data.csv` : jeu de données source au niveau district.
+* `Agriculture_Projet.pdf` : rapport détaillé de l'analyse agricole.
+* `Compte-rendu.pdf` : synthèse / compte rendu du projet (Groupe 21).
+* `assets/` : bannière, schéma du pipeline, graphiques et carte intégrés dans ce `README.md`.
+
+---
+
+## Auteur & Groupe
+**Marwa Bellouchi — Groupe 21** — Projet Data Analytics (Python / GitHub)
